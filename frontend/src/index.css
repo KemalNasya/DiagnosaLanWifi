@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    @apply bg-teal-light text-gray-text min-h-screen antialiased selection:bg-primary/20 selection:text-secondary overflow-x-hidden;
+  }
+}
+
+/* Custom Utilities & Premium UI Effects */
+.glass-panel {
+  @apply bg-white border border-gray-light shadow-[0_4px_20px_-4px_rgba(0,172,193,0.08)];
+}
+
+.glass-panel-hover {
+  @apply transition-all duration-300 hover:bg-white hover:border-primary/20 hover:shadow-[0_8px_30px_rgba(0,172,193,0.06)];
+}
+
+.glass-card {
+  @apply bg-white border border-gray-light rounded-2xl shadow-sm;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent-dark;
+}
+
+.gradient-border-indigo {
+  @apply border border-transparent bg-gradient-to-r from-primary to-secondary [background-clip:padding-box,border-box];
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-teal-light;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-light rounded-full border-2 border-teal-light hover:bg-gray-text/30 transition-colors;
+}
+
+/* Animate Pulse Glow */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
